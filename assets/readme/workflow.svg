@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="400" viewBox="0 0 1200 400"
+     role="img" aria-labelledby="wf-title wf-desc">
+  <title id="wf-title">ego-ai-tab-grouper 分组流水线</title>
+  <desc id="wf-desc">五步语义分组与确定性纠偏流水线：采集与休眠还原、跨域名实体聚类、OpenAI 兼容 API 并发分类、确定性反泛化纠偏、以及 10 秒可暂停预览与应用。</desc>
+
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111510"/>
+      <stop offset="60%" stop-color="#141914"/>
+      <stop offset="100%" stop-color="#111619"/>
+    </linearGradient>
+    <linearGradient id="accent-line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#dcee88"/>
+      <stop offset="50%" stop-color="#72e4ff"/>
+      <stop offset="100%" stop-color="#f08a4b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="400" rx="24" fill="url(#bg-grad)"/>
+  <rect x="1" y="1" width="1198" height="398" rx="23" fill="none" stroke="#283125" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <g transform="translate(52 46)">
+    <rect x="0" y="0" width="10" height="10" rx="2.5" fill="#dcee88"/>
+    <rect x="14" y="0" width="10" height="10" rx="2.5" fill="#72e4ff"/>
+    <rect x="28" y="0" width="10" height="10" rx="2.5" fill="#ff4538"/>
+    <rect x="42" y="0" width="10" height="10" rx="2.5" fill="#f08a4b"/>
+    <text x="66" y="11" fill="#9ea79b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="600" letter-spacing="1.2">GROUPING PIPELINE · BACKGROUND.JS</text>
+    <text x="1096" y="11" text-anchor="end" fill="#dcee88" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="600">MV3 SERVICE WORKER</text>
+  </g>
+
+  <!-- Row 1: Steps 1 -> 2 -> 3 -->
+  <!-- Step 1 -->
+  <g transform="translate(52 84)">
+    <rect width="336" height="126" rx="16" fill="#1a2118" stroke="#2f3b2c" stroke-width="1.5"/>
+    <rect x="20" y="20" width="38" height="28" rx="8" fill="#273420"/>
+    <text x="39" y="40" text-anchor="middle" fill="#dcee88" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700">01</text>
+    <text x="70" y="41" fill="#f4f3ee" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, sans-serif" font-size="22" font-weight="700">采集与休眠还原</text>
+    <text x="20" y="78" fill="#b4bdb1" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, sans-serif" font-size="18">解析休眠插件真实 URL</text>
+    <text x="20" y="106" fill="#96a093" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, sans-serif" font-size="18">清洗冗长 SEO 标题与本地路径</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <path d="M396 147 L424 147 M416 139 L426 147 L416 155" fill="none" stroke="#dcee88" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 2 -->
+  <g transform="translate(432 84)">
+    <rect width="336" height="126" rx="16" fill="#1a2118" stroke="#2f3b2c" stroke-width="1.5"/>
+    <rect x="20" y="20" width="38" height="28" rx="8" fill="#1d323b"/>
+    <text x="39" y="40" text-anchor="middle" fill="#72e4ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700">02</text>
+    <text x="70" y="41" fill="#f4f3ee" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, sans-serif" font-size="22" font-weight="700">跨域名实体聚类</text>
+    <text x="20" y="78" fill="#b4bdb1" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, sans-serif" font-size="18">自动关联同项目跨站标签</text>
+    <text x="20" y="106" fill="#96a093" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, sans-serif" font-size="18">均衡分批避免孤儿小批</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <path d="M776 147 L804 147 M796 139 L806 147 L796 155" fill="none" stroke="#72e4ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 3 -->
+  <g transform="translate(812 84)">
+    <rect width="336" height="126" rx="16" fill="#1a2118" stroke="#2f3b2c" stroke-width="1.5"/>
+    <rect x="20" y="20" width="38" height="28" rx="8" fill="#3a251a"/>
+    <text x="39" y="40" text-anchor="middle" fill="#f08a4b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700">03</text>
+    <text x="70" y="41" fill="#f4f3ee" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, sans-serif" font-size="22" font-weight="700">并发语义归类</text>
+    <text x="20" y="78" fill="#b4bdb1" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, sans-serif" font-size="18">任意 OpenAI 兼容接口</text>
+    <text x="20" y="106" fill="#96a093" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, sans-serif" font-size="18">2 路并发 + 推理模型自动适配</text>
+  </g>
+
+  <!-- Turn Connector Row 1 -> Row 2 -->
+  <path d="M980 212 L980 226 Q980 232 974 232 L226 232 Q220 232 220 238 L220 246 M212 240 L220 249 L228 240"
+        fill="none" stroke="url(#accent-line)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.82"/>
+
+  <!-- Row 2: Steps 4 -> 5 -->
+  <!-- Step 4 -->
+  <g transform="translate(52 252)">
+    <rect width="526" height="114" rx="16" fill="#1a2118" stroke="#2f3b2c" stroke-width="1.5"/>
+    <rect x="20" y="18" width="38" height="28" rx="8" fill="#3a1f20"/>
+    <text x="39" y="38" text-anchor="middle" fill="#ff5b50" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700">04</text>
+    <text x="70" y="39" fill="#f4f3ee" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, sans-serif" font-size="22" font-weight="700">确定性反泛化纠偏</text>
+    <text x="20" y="76" fill="#b4bdb1" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, sans-serif" font-size="18">拦截「工具集 / 开源项目 / GitHub」等万金油与平台组名</text>
+    <text x="20" y="102" fill="#96a093" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, sans-serif" font-size="18">按共享实体拉齐跨域名标签，「待整理」固定收尾</text>
+  </g>
+
+  <!-- Arrow 4 -> 5 -->
+  <path d="M586 309 L614 309 M606 301 L616 309 L606 317" fill="none" stroke="#dcee88" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 5 -->
+  <g transform="translate(622 252)">
+    <rect width="526" height="114" rx="16" fill="#202a1b" stroke="#475b36" stroke-width="1.5"/>
+    <rect x="20" y="18" width="38" height="28" rx="8" fill="#dcee88"/>
+    <text x="39" y="38" text-anchor="middle" fill="#121510" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700">05</text>
+    <text x="70" y="39" fill="#f4f3ee" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, sans-serif" font-size="22" font-weight="700">10s 可暂停预览与一键撤销</text>
+    <text x="20" y="76" fill="#d3dec8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, sans-serif" font-size="18">支持先预览再落盘，任何点击即暂停倒计时</text>
+    <text x="20" y="102" fill="#a8b69d" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, sans-serif" font-size="18">同步驱动工具栏动态图标、悬浮胶囊与 WebAudio 提示音</text>
+  </g>
+</svg>

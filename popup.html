@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI 标签页自动分组</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="ambient-layer" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2.5" width="5" height="4.5" rx="1.4" />
+          <rect x="9" y="2.5" width="5" height="4.5" rx="1.4" />
+          <rect x="2" y="9" width="12" height="4.5" rx="1.4" />
+        </svg>
+      </div>
+      <h1 class="brand-title">AI 标签分组</h1>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="toggleAppearance" class="theme-pill" type="button" aria-expanded="false" aria-controls="appearancePanel" aria-label="外观主题与扫描动效" title="切换主题库与扫描动效">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="9.5" cy="9.5" r="1.2" fill="currentColor" stroke="none" />
+          <circle cx="14.5" cy="9.5" r="1.2" fill="currentColor" stroke="none" />
+          <circle cx="8.5" cy="14" r="1.2" fill="currentColor" stroke="none" />
+          <path d="M13.5 14.2a2 2 0 1 0 3.3 1.4" />
+        </svg>
+      </button>
+
+      <button id="toggleConfig" class="config-trigger" type="button" aria-expanded="false" aria-controls="configPanel" title="展开或收起 API 模型设置">
+        <span class="config-dot" aria-hidden="true"></span>
+        <span id="configModelLabel" class="config-model-text">模型配置</span>
+        <svg class="config-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 6l4 4 4-4" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Collapsible Appearance & Scan Style Drawer -->
+    <section id="appearancePanel" class="collapsible" aria-label="主题库与扫描动效">
+      <div class="collapsible-inner">
+        <div class="glass-card appearance-card">
+          <div class="appearance-head">
+            <span class="appearance-title">主题库与扫描动效</span>
+            <button id="demoScanBtn" class="demo-chip" type="button" title="在主卡片原地试播 2.6 秒扫描动画，不调用 API">试播动效</button>
+          </div>
+
+          <div class="palette-grid" role="radiogroup" aria-label="视觉主题">
+            <button class="palette-card" type="button" data-palette-opt="botanical" aria-pressed="false">
+              <span class="palette-swatch palette-swatch--botanical" aria-hidden="true"><i></i></span>
+              <span class="palette-name">暖雾橄榄</span>
+              <span class="palette-sub">默认 · 点阵</span>
+            </button>
+            <button class="palette-card" type="button" data-palette-opt="glass" aria-pressed="false">
+              <span class="palette-swatch palette-swatch--glass" aria-hidden="true"><i></i></span>
+              <span class="palette-name">极简玻璃</span>
+              <span class="palette-sub">冰蓝 · 流光</span>
+            </button>
+            <button class="palette-card" type="button" data-palette-opt="nothing" aria-pressed="false">
+              <span class="palette-swatch palette-swatch--nothing" aria-hidden="true"><i></i></span>
+              <span class="palette-name">极客点阵</span>
+              <span class="palette-sub">红黑 · 频谱</span>
+            </button>
+            <button class="palette-card" type="button" data-palette-opt="retro" aria-pressed="false">
+              <span class="palette-swatch palette-swatch--retro" aria-hidden="true"><i></i></span>
+              <span class="palette-name">焦橙仪表</span>
+              <span class="palette-sub">原版 C · 噪点</span>
+            </button>
+          </div>
+
+          <div class="appearance-row">
+            <span class="appearance-label">明暗</span>
+            <div class="seg-group" role="group" aria-label="明暗模式">
+              <span class="seg-thumb" aria-hidden="true"></span>
+              <button class="seg-btn" type="button" data-mode-opt="auto">系统</button>
+              <button class="seg-btn" type="button" data-mode-opt="light">浅色</button>
+              <button class="seg-btn" type="button" data-mode-opt="dark">深色</button>
+            </div>
+          </div>
+
+          <div class="appearance-row">
+            <span class="appearance-label">扫描</span>
+            <div class="seg-group" role="group" aria-label="扫描动效">
+              <span class="seg-thumb" aria-hidden="true"></span>
+              <button class="seg-btn" type="button" data-scan-opt="auto">随主题</button>
+              <button class="seg-btn" type="button" data-scan-opt="matrix">点阵</button>
+              <button class="seg-btn" type="button" data-scan-opt="beam">流光</button>
+              <button class="seg-btn" type="button" data-scan-opt="telemetry">频谱</button>
+              <button class="seg-btn" type="button" data-scan-opt="fizz">噪点</button>
+            </div>
+          </div>
+
+          <div class="appearance-row">
+            <span class="appearance-label">倒计时</span>
+            <div class="seg-group seg-group--compact" role="group" aria-label="倒计时动效">
+              <span class="seg-thumb" aria-hidden="true"></span>
+              <button class="seg-btn" type="button" data-countdown-opt="default">默认</button>
+              <button class="seg-btn" type="button" data-countdown-opt="pixel-bar">像素 A</button>
+              <button class="seg-btn" type="button" data-countdown-opt="pixel-btn">像素 B</button>
+              <button class="seg-btn" type="button" data-countdown-opt="dissolve">粒子 C</button>
+              <button class="seg-btn" type="button" data-countdown-opt="ember">粒子 5A</button>
+            </div>
+          </div>
+
+          <div class="appearance-row">
+            <span class="appearance-label">音效</span>
+            <div class="seg-group" role="group" aria-label="交互与完成音效">
+              <span class="seg-thumb" aria-hidden="true"></span>
+              <button class="seg-btn" type="button" data-sound-opt="off">关闭</button>
+              <button class="seg-btn" type="button" data-sound-opt="soft">柔和</button>
+              <button class="seg-btn" type="button" data-sound-opt="crisp">清脆</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collapsible API configuration -->
+    <section id="configPanel" class="collapsible" aria-label="模型配置">
+      <div class="collapsible-inner">
+        <div class="section">
+          <div class="section-header">
+            <span>API 与模型（OpenAI 兼容）</span>
+          </div>
+          <div class="glass-card">
+            <div class="form-row">
+              <label class="form-label" for="baseUrl">Base URL</label>
+              <input id="baseUrl" class="field field--mono" type="text" placeholder="https://open.bigmodel.cn/api/paas/v4" autocomplete="off" spellcheck="false" />
+            </div>
+
+            <div class="form-row">
+              <label class="form-label" for="apiKey">API Key</label>
+              <div class="input-wrap">
+                <input id="apiKey" class="field field--mono field--with-action" type="password" placeholder="粘贴 API Key" autocomplete="off" spellcheck="false" />
+                <button id="toggleKeyVisibility" class="icon-btn" type="button" aria-label="显示 API Key" title="显示或隐藏 API Key">
+                  <svg id="eyeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label class="form-label" for="model">Model</label>
+              <input id="model" class="field field--mono" type="text" placeholder="glm-4-flash" autocomplete="off" spellcheck="false" />
+            </div>
+
+            <label class="setting-row" id="thinkingWrap" style="display:none">
+              <span class="setting-text">
+                <span class="setting-title">启用思考模式</span>
+                <span class="setting-desc">推理更深入，但耗时更长</span>
+              </span>
+              <input id="enableThinking" class="pill-switch" type="checkbox" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hero overview + primary CTA -->
+    <section id="heroCard" class="hero-card" aria-label="当前窗口概览与核心操作">
+      <div class="hero-top">
+        <div class="hero-metric">
+          <div class="hero-kicker">当前窗口标签</div>
+          <div class="hero-number-row">
+            <span id="statTotal" class="hero-number">--</span>
+            <span id="statGroupsBadge" class="hero-badge">统计中</span>
+          </div>
+        </div>
+
+        <div class="hero-substats" aria-label="分组分布">
+          <div class="substat">
+            <span class="substat-dot substat-dot--grouped" aria-hidden="true"></span>
+            <span class="substat-label">已分组</span>
+            <span id="statGrouped" class="substat-val">-</span>
+          </div>
+          <div class="substat">
+            <span class="substat-dot substat-dot--ungrouped" aria-hidden="true"></span>
+            <span class="substat-label">未分组</span>
+            <span id="statUngrouped" class="substat-val">-</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="scanStage" class="scan-stage" aria-hidden="true">
+        <div class="scan-stage-inner">
+          <div class="scan-panel">
+            <div class="scan-head">
+              <span class="scan-head-left">
+                <span class="scan-beacon" aria-hidden="true"></span>
+                <span id="scanTag" class="scan-tag">SCAN</span>
+                <span id="scanStageText" class="scan-stage-text">准备扫描...</span>
+              </span>
+              <span class="scan-head-right">
+                <span id="scanTimer" class="scan-timer">00.0s</span>
+                <span id="scanPct" class="scan-pct">0%</span>
+              </span>
+            </div>
+            <div id="scanPixelGrid" class="scan-pixel-grid"></div>
+            <div id="scanFootText" class="scan-foot-text"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-meter" aria-hidden="true">
+        <span id="statProgressFill" class="hero-meter-fill"></span>
+      </div>
+
+      <div class="hero-actions">
+        <button id="run" class="btn btn--hero" type="button">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="pixel-spinner" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <svg class="run-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2.5c.45 4.45 2.05 6.05 6.5 6.5-4.45.45-6.05 2.05-6.5 6.5-.45-4.45-2.05-6.05-6.5-6.5 4.45-.45 6.05-2.05 6.5-6.5ZM18.5 15c.25 1.9.9 2.55 2.8 2.8-1.9.25-2.55.9-2.8 2.8-.25-1.9-.9-2.55-2.8-2.8 1.9-.25 2.55-.9 2.8-2.8Z" />
+          </svg>
+          <span id="runLabel">AI 扫描预览</span>
+        </button>
+
+        <button id="cancel" class="btn btn--danger-soft btn--sm" type="button">取消 / 重置状态</button>
+      </div>
+    </section>
+
+    <!-- Grouping plan preview -->
+    <div id="previewCollapse" class="preview-collapse">
+      <div class="preview-collapse-inner">
+        <section id="previewBox" class="glass-card preview-card" aria-label="分组预览">
+          <div class="preview-head">
+            <span class="preview-title">分组预览</span>
+            <span id="previewMeta" class="preview-meta"></span>
+          </div>
+
+          <div id="autoApplySlot" class="cd-banner-slot">
+            <div class="cd-banner-inner">
+              <div id="autoApplyBar">
+                <span id="autoApplyText"></span>
+                <button id="pauseAutoApply" type="button">暂停</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="pixelFuseSlot" class="cd-banner-slot">
+            <div class="cd-banner-inner">
+              <div id="pixelFuseBar" class="px-cd-box" aria-live="polite">
+                <div class="px-cd-top">
+                  <div class="px-cd-left">
+                    <span id="pxCdLed" class="px-cd-led" aria-hidden="true"></span>
+                    <span id="pxCdTitle" class="px-cd-title">自动分组倒计时 · 操作即暂停</span>
+                  </div>
+                  <div class="px-cd-right">
+                    <span id="pxCdClock" class="px-cd-clock">10.0s</span>
+                    <button id="pxCdPause" class="px-cd-action" type="button">暂停</button>
+                  </div>
+                </div>
+                <div id="pxCdGrid" class="px-cd-grid" aria-hidden="true"></div>
+                <div class="px-cd-scale" aria-hidden="true">
+                  <span>FUSE · 10S</span>
+                  <span id="pxCdBlocks">20/20</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="previewList"></div>
+
+          <div class="btn-row">
+            <button id="applyPlan" class="btn btn--confirm btn--sm" type="button">
+              <span class="btn-progress" id="applyPlanBar"></span>
+              <span class="btn-px-bg" id="btnPxBg" aria-hidden="true"></span>
+              <span class="btn-px-scrim" aria-hidden="true"></span>
+              <span class="btn-px-ticks" id="btnPxTicks" aria-hidden="true"></span>
+              <canvas class="dissolve-canvas" id="dissolveCanvas" aria-hidden="true"></canvas>
+              <span class="viral-shell" aria-hidden="true"></span>
+              <canvas class="viral-dust-canvas" id="emberCanvas" aria-hidden="true"></canvas>
+              <span class="btn-label" id="applyPlanLabel">确认并分组</span>
+              <span class="btn-label-solid" id="applyPlanLabelSolid" aria-hidden="true">确认并分组</span>
+            </button>
+            <button id="discardPlan" class="btn btn--ghost btn--sm" type="button">丢弃预览</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Grouping options -->
+    <section class="section" aria-label="整理选项">
+      <div class="section-header">
+        <span>整理选项</span>
+      </div>
+      <div class="glass-card">
+        <label class="setting-row">
+          <span class="setting-text">
+            <span class="setting-title">保留已有手动分组</span>
+            <span class="setting-desc">只整理尚未分组的标签页</span>
+          </span>
+          <input id="keepExisting" class="pill-switch" type="checkbox" />
+        </label>
+
+        <label class="setting-row">
+          <span class="setting-text">
+            <span class="setting-title">自动折叠其他分组</span>
+            <span class="setting-desc">分组后仅展开当前标签页所在组</span>
+          </span>
+          <input id="autoCollapse" class="pill-switch" type="checkbox" checked />
+        </label>
+
+        <label class="setting-row">
+          <span class="setting-text">
+            <span class="setting-title">预览后自动执行</span>
+            <span class="setting-desc">10 秒倒计时，任何操作即暂停</span>
+          </span>
+          <input id="autoApply" class="pill-switch" type="checkbox" checked />
+        </label>
+      </div>
+    </section>
+
+    <!-- Utilities Bento Grid -->
+    <section class="section" aria-label="标签工具">
+      <div class="section-header">
+        <span>快捷工具</span>
+      </div>
+
+      <button id="closeDupes" class="btn btn--terracotta btn--sm" type="button">关闭重复页</button>
+
+      <div id="bentoTools" class="bento-grid">
+        <button id="scanDupes" class="bento-card" type="button">
+          <span class="bento-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="8" y="8" width="12" height="12" rx="2.5" />
+              <path d="M16 8V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7.5A2.5 2.5 0 0 0 6 16h2" />
+            </svg>
+          </span>
+          <span class="bento-copy">
+            <span class="bento-title">检测重复页</span>
+            <span class="bento-sub">重复与登录残页</span>
+          </span>
+        </button>
+
+        <button id="ungroup" class="bento-card" type="button">
+          <span class="bento-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="7" height="7" rx="1.8" />
+              <rect x="14" y="4" width="7" height="7" rx="1.8" />
+              <rect x="3" y="14" width="7" height="7" rx="1.8" />
+              <path d="M14 17.5h7" />
+            </svg>
+          </span>
+          <span class="bento-copy">
+            <span class="bento-title">解散分组</span>
+            <span class="bento-sub">全部恢复未分组</span>
+          </span>
+        </button>
+
+        <button id="exportSnapshot" class="bento-card bento-card--wide" type="button">
+          <span class="bento-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="11" height="11" rx="2.5" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+          </span>
+          <span class="bento-copy">
+            <span class="bento-title">复制分组快照</span>
+            <span class="bento-sub">导出当前窗口结构 JSON</span>
+          </span>
+        </button>
+
+        <button id="undo" class="bento-card" type="button">
+          <span class="bento-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 14L4 9l5-5" />
+              <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+            </svg>
+          </span>
+          <span class="bento-copy">
+            <span class="bento-title">撤销分组</span>
+            <span class="bento-sub">回到上次分组前</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Status feedback -->
+    <div id="statusCard" class="status-card" data-state="idle" role="status" aria-live="polite">
+      <span class="status-dot" aria-hidden="true"></span>
+      <div id="status"></div>
+    </div>
+  </main>
+
+  <script src="sound_engine.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
